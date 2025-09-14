@@ -1,0 +1,13 @@
+FROM eclipse-temurin:21-jdk-jammy
+
+WORKDIR /app
+
+COPY mvnw pom.xml ./
+COPY .mvn .mvn
+COPY src ./src
+
+RUN ./mvnw clean package -DskipTests
+
+EXPOSE 8080
+
+ENTRYPOINT ["java", "-jar", "target/reservations-0.0.1-SNAPSHOT.jar"]

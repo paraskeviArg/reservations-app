@@ -1,0 +1,17 @@
+###
+POST http://localhost:8080/api/reservations
+Content-Type: application/json
+
+{
+  "slotId": 3,
+  "userId": 1
+}
+
+###
+GET http://localhost:8080/api/reservations/1
+
+###
+DELETE http://localhost:8080/api/reservations/cancel/1
+
+###
+GET http://localhost:8080/api/slots/available?limit=2
